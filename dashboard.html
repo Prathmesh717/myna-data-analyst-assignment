@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <title>Myna Mahila Foundation Dashboard</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+
+  <style>
+    /* CSS Variables & Tokens */
+    :root {
+      --bg-primary: #F8FAFC;
+      --bg-surface: #FFFFFF;
+      --bg-card: #FFFFFF;
+      --border-color: #E2E8F0;
+      --text-main: #0F172A;
+      --text-muted: #64748B;
+
+      --pink-primary: #DB2777;
+      --pink-soft: #FCE7F3;
+      --pink-dark: #9D174D;
+
+      --teal-primary: #0D9488;
+      --teal-soft: #CCFBF1;
+
+      --amber-primary: #D97706;
+      --amber-soft: #FEF3C7;
+
+      --indigo-primary: #4F46E5;
+      --indigo-soft: #E0E7FF;
+
+      --coral-primary: #E11D48;
+      --coral-soft: #FFE4E6;
+
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+      color-scheme: light;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg-primary: #0F172A;
+        --bg-surface: #1E293B;
+        --bg-card: #1E293B;
+        --border-color: #334155;
+        --text-main: #F8FAFC;
+        --text-muted: #94A3B8;
+
+        --pink-soft: rgba(219, 39, 119, 0.2);
+        --teal-soft: rgba(13, 148, 136, 0.2);
+        --amber-soft: rgba(217, 119, 6, 0.2);
+        --indigo-soft: rgba(79, 70, 229, 0.2);
+        --coral-soft: rgba(225, 29, 72, 0.2);
+
+        color-scheme: dark;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg-primary: #0F172A;
+      --bg-surface: #1E293B;
+      --bg-card: #1E293B;
+      --border-color: #334155;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+
+      --pink-soft: rgba(219, 39, 119, 0.2);
+      --teal-soft: rgba(13, 148, 136, 0.2);
+      --amber-soft: rgba(217, 119, 6, 0.2);
+      --indigo-soft: rgba(79, 70, 229, 0.2);
+      --coral-soft: rgba(225, 29, 72, 0.2);
+
+      color-scheme: dark;
+    }
+
+    /* Reset & Base Styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      padding-block: 1.5rem;
+      padding-left: max(16px, env(safe-area-inset-left, 0px));
+      padding-right: max(16px, env(safe-area-inset-right, 0px));
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* Header & Branding */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      background: var(--bg-surface);
+      padding: 1.25rem 1.75rem;
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, var(--pink-primary), var(--pink-dark));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 800;
+      font-size: 1.25rem;
+      box-shadow: 0 4px 12px rgba(219, 39, 119, 0.3);
+    }
+
+    .brand-text h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-text p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .filter-select {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      outline: none;
+      cursor: pointer;
+    }
+
+    /* KPI Metrics Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .kpi-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+    }
+
+    .kpi-card.pink::before { background-color: var(--pink-primary); }
+    .kpi-card.teal::before { background-color: var(--teal-primary); }
+    .kpi-card.amber::before { background-color: var(--amber-primary); }
+    .kpi-card.indigo::before { background-color: var(--indigo-primary); }
+
+    .kpi-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+
+    .kpi-value {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .kpi-subtext {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.5rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-left: 0.4rem;
+    }
+
+    .badge-alert {
+      background: var(--coral-soft);
+      color: var(--coral-primary);
+    }
+
+    .badge-success {
+      background: var(--teal-soft);
+      color: var(--teal-primary);
+    }
+
+    /* Charts Grid */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .chart-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chart-card.col-8 { grid-column: span 8; }
+    .chart-card.col-4 { grid-column: span 4; }
+    .chart-card.col-6 { grid-column: span 6; }
+    .chart-card.col-12 { grid-column: span 12; }
+
+    @media (max-width: 992px) {
+      .chart-card.col-8,
+      .chart-card.col-4,
+      .chart-card.col-6 {
+        grid-column: span 12;
+      }
+    }
+
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .chart-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .chart-subtitle {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .chart-container {
+      position: relative;
+      flex-grow: 1;
+      min-height: 280px;
+      width: 100%;
+    }
+
+    /* Definition Cards & Notes */
+    .notes-section {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .notes-header {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--text-main);
+    }
+
+    .kpi-def-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .def-card {
+      background: var(--bg-primary);
+      border-radius: 10px;
+      padding: 1rem;
+      border: 1px solid var(--border-color);
+    }
+
+    .def-card h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--pink-primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .def-card p {
+      font-size: 0.825rem;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem 0 1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--pink-primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <div class="brand-title">
+        <div class="brand-logo">M</div>
+        <div class="brand-text">
+          <h1>Myna Bolo Platform Analytics</h1>
+          <p>Technical Assignment Dashboard | Dec 2026</p>
+        </div>
+      </div>
+      <div class="filter-bar">
+        <select class="filter-select" id="timeFilter">
+          <option value="all">All Time (Aug 2026 - Jan 2027)</option>
+          <option value="q3">Q3 2026 (Aug - Oct)</option>
+          <option value="q4">Q4 2026 (Nov - Jan)</option>
+        </select>
+        <select class="filter-select" id="platformFilter">
+          <option value="all">All Platforms</option>
+          <option value="Android">Android</option>
+          <option value="Web">Web</option>
+          <option value="WhatsApp">WhatsApp</option>
+        </select>
+      </div>
+    </header>
+
+    <!-- KPI Metrics Grid -->
+    <div class="kpi-grid">
+      <div class="kpi-card pink">
+        <div class="kpi-label">Registered Users</div>
+        <div class="kpi-value" id="kpi-users">120</div>
+        <div class="kpi-subtext">Across 4 States (MH, AP, KA, HR)</div>
+      </div>
+      <div class="kpi-card teal">
+        <div class="kpi-label">Chatbot Engagement Rate</div>
+        <div class="kpi-value" id="kpi-cb-rate">97.5%</div>
+        <div class="kpi-subtext">117 of 120 users started bot</div>
+      </div>
+      <div class="kpi-card amber">
+        <div class="kpi-label">Unanswered & Escalated</div>
+        <div class="kpi-value" id="kpi-cb-escalated">25.5%</div>
+        <div class="kpi-subtext">115 / 451 non-automated resolution <span class="badge badge-alert">Alert</span></div>
+      </div>
+      <div class="kpi-card indigo">
+        <div class="kpi-label">Month-1 User Retention</div>
+        <div class="kpi-value" id="kpi-retention">22.2%</div>
+        <div class="kpi-subtext">77.8% drop-off post signup month <span class="badge badge-alert">High Churn</span></div>
+      </div>
+    </div>
+
+    <!-- Charts Grid -->
+    <div class="charts-grid">
+      <!-- Visual 1: Monthly Active Users & Signups -->
+      <div class="chart-card col-8">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">User Growth & Monthly Active Users (MAU)</div>
+            <div class="chart-subtitle">Unique active users recording events per calendar month</div>
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="mauChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Visual 2: Users by State & Acquisition Channel -->
+      <div class="chart-card col-4">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Users by State</div>
+            <div class="chart-subtitle">Geographic distribution of registered users</div>
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="stateChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Visual 3: Chatbot Topic Mix & Resolution Status -->
+      <div class="chart-card col-6">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Chatbot Interactions by Topic & Status</div>
+            <div class="chart-subtitle">Total interactions: 451 | Unanswered & Escalated: 115</div>
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="chatbotTopicChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Visual 4: User Journey Funnel -->
+      <div class="chart-card col-6">
+        <div class="chart-header">
+          <div>
+            <div class="chart-title">Myna Bolo User Funnel & Drop-off</div>
+            <div class="chart-subtitle">Conversion stages from Registration to 30-Day Retention</div>
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="funnelChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- KPI Definitions & Notes -->
+    <div class="notes-section">
+      <div class="notes-header">Dashboard Metrics Definition & Methodology</div>
+      <div class="kpi-def-grid">
+        <div class="def-card">
+          <h4>1. Registered Users (120)</h4>
+          <p><strong>Numerator:</strong> COUNT(DISTINCT user_id) in users table.<br>
+             <strong>Denominator:</strong> N/A (Absolute Count).<br>
+             <strong>Period:</strong> Aug 2026 – Oct 2026 signups.</p>
+        </div>
+        <div class="def-card">
+          <h4>2. Chatbot Engagement Rate (97.5%)</h4>
+          <p><strong>Numerator:</strong> Unique users in chatbot_interactions (117).<br>
+             <strong>Denominator:</strong> Total unique registered users (120).<br>
+             <strong>Period:</strong> Full dataset period.</p>
+        </div>
+        <div class="def-card">
+          <h4>3. Chatbot Non-Resolution Rate (25.5%)</h4>
+          <p><strong>Numerator:</strong> Escalated (60) + Unanswered (55) chatbot interactions.<br>
+             <strong>Denominator:</strong> Total chatbot interactions (451).<br>
+             <strong>Period:</strong> Aug 2026 – Jan 2027.</p>
+        </div>
+        <div class="def-card">
+          <h4>4. Month-1 Retention Rate (22.2%)</h4>
+          <p><strong>Numerator:</strong> Users active in signup month AND active in following month (26).<br>
+             <strong>Denominator:</strong> Users active in signup month (117).<br>
+             <strong>Period:</strong> Cohort analysis post-signup.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <p>Submitted for <strong>Myna Mahila Foundation - Data Analyst Intern Technical Assignment</strong></p>
+      <p style="margin-top: 0.3rem;">Completed by Prathmesh Aghor | SQL + Cleaned Data + Insights</p>
+    </footer>
+  </div>
+
+  <script>
+    // Theme colors setup
+    const isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const gridColor = isDark ? '#334155' : '#E2E8F0';
+    const textColor = isDark ? '#94A3B8' : '#64748B';
+
+    // Chart.js Global Defaults
+    Chart.defaults.font.family = "'Plus Jakarta Sans', sans-serif";
+    Chart.defaults.color = textColor;
+    Chart.defaults.scale.grid.color = gridColor;
+
+    // Visual 1: MAU & Growth Chart
+    const mauCtx = document.getElementById('mauChart').getContext('2d');
+    new Chart(mauCtx, {
+      type: 'line',
+      data: {
+        labels: ['Aug 2026', 'Sep 2026', 'Oct 2026', 'Nov 2026', 'Dec 2026', 'Jan 2027'],
+        datasets: [
+          {
+            label: 'Monthly Active Users (MAU)',
+            data: [33, 69, 102, 87, 52, 13],
+            borderColor: '#DB2777',
+            backgroundColor: 'rgba(219, 39, 119, 0.1)',
+            fill: true,
+            tension: 0.4,
+            borderWidth: 3,
+            pointBackgroundColor: '#DB2777',
+            pointRadius: 5
+          },
+          {
+            label: 'New Signups',
+            data: [35, 45, 40, 0, 0, 0],
+            borderColor: '#0D9488',
+            backgroundColor: 'transparent',
+            borderDash: [5, 5],
+            borderWidth: 2,
+            pointBackgroundColor: '#0D9488',
+            pointRadius: 4
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'top' }
+        },
+        scales: {
+          y: { beginAtZero: true, title: { display: true, text: 'Unique Users' } }
+        }
+      }
+    });
+
+    // Visual 2: State Distribution Bar Chart
+    const stateCtx = document.getElementById('stateChart').getContext('2d');
+    new Chart(stateCtx, {
+      type: 'doughnut',
+      data: {
+        labels: ['Maharashtra (56)', 'Andhra Pradesh (30)', 'Karnataka (22)', 'Haryana (11)'],
+        datasets: [{
+          data: [56, 30, 22, 11],
+          backgroundColor: [
+            '#DB2777',
+            '#0D9488',
+            '#D97706',
+            '#4F46E5'
+          ],
+          borderWidth: 0
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'bottom', labels: { boxWidth: 12 } }
+        }
+      }
+    });
+
+    // Visual 3: Chatbot Topic Stacked Bar Chart
+    const cbCtx = document.getElementById('chatbotTopicChart').getContext('2d');
+    new Chart(cbCtx, {
+      type: 'bar',
+      data: {
+        labels: ['Menstrual Health', 'General Health', 'Nearby Services', 'Mental Wellbeing', 'Reproductive', 'Nutrition'],
+        datasets: [
+          {
+            label: 'Answered',
+            data: [65, 62, 52, 58, 51, 48],
+            backgroundColor: '#0D9488'
+          },
+          {
+            label: 'Escalated',
+            data: [12, 11, 14, 9, 8, 6],
+            backgroundColor: '#D97706'
+          },
+          {
+            label: 'Unanswered',
+            data: [9, 9, 11, 7, 9, 9],
+            backgroundColor: '#E11D48'
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: { stacked: true },
+          y: { stacked: true, beginAtZero: true }
+        },
+        plugins: {
+          legend: { position: 'top' }
+        }
+      }
+    });
+
+    // Visual 4: User Journey Funnel
+    const funnelCtx = document.getElementById('funnelChart').getContext('2d');
+    new Chart(funnelCtx, {
+      type: 'bar',
+      data: {
+        labels: ['Registered Users', 'Active in Signup Month', 'Used Chatbot', 'Retained Month 1'],
+        datasets: [{
+          label: 'Users at Stage',
+          data: [120, 117, 117, 26],
+          backgroundColor: [
+            '#4F46E5',
+            '#0D9488',
+            '#DB2777',
+            '#E11D48'
+          ],
+          borderRadius: 8
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false }
+        },
+        scales: {
+          x: { beginAtZero: true, max: 130 }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
