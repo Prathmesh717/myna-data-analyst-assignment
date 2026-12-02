@@ -38,6 +38,5 @@ This technical assignment was completed as part of the Data Analyst Intern selec
 ## Output Files
 - `queries.sql` - All SQL queries with comments
 - `cleaning_log.md` - Detailed data cleaning log
-- `dashboard.pdf` - Metabase dashboard (PDF)
 - `insights.md` - Insight note (1 page)
 - `assignment.db` - SQLite database with cleaned tables
